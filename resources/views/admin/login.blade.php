@@ -17,7 +17,9 @@
             <label class="small muted" style="display:flex;gap:8px;margin:12px 0"><input type="checkbox" name="remember"> Remember me</label>
             <button class="btn btn-primary" style="width:100%">Sign in</button>
         </form>
-        <p class="small muted" style="margin:14px 0 0">Local demo account: admin@sewa.test / sewa12345</p>
+        @env('local')
+            <p class="small muted" style="margin:14px 0 0">Local demo account: {{ \App\Models\User::DEMO_EMAIL }} / sewa12345</p>
+        @endenv
     </div>
 </main>
 @endsection

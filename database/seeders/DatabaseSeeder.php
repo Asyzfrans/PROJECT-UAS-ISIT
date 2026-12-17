@@ -10,9 +10,13 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // Akun pengelola contoh untuk login dashboard (ganti di produksi!)
+        if (! app()->environment('local', 'testing')) {
+            return;
+        }
+
+        // Akun pengelola contoh untuk pengembangan lokal.
         User::updateOrCreate(
-            ['email' => 'admin@sewa.test'],
+            ['email' => User::DEMO_EMAIL],
             ['name' => 'Model Manager', 'password' => Hash::make('sewa12345')]
         );
 

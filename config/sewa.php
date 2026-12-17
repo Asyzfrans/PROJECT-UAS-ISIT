@@ -11,6 +11,11 @@
 
 return [
 
+    'admin' => [
+        'email' => env('SEWA_ADMIN_EMAIL'),
+        'password' => env('SEWA_ADMIN_PASSWORD'),
+    ],
+
     // Ambang tingkat risiko (Tabel 3)
     'thresholds' => [
         'medium' => 0.35,   // skor >= 0,35 => MEDIUM

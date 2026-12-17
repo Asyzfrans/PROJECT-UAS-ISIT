@@ -37,9 +37,19 @@ Perintah lain yang berguna:
 
 | Perintah | Kegunaan |
 | --- | --- |
-| `php artisan test` | Menjalankan 12 tes otomatis |
+| `php artisan test` | Menjalankan tes otomatis |
 | `php artisan migrate` | Menerapkan tabel baru setelah `git pull` |
 | `php artisan migrate:fresh --seed` | Mengulang database dan data contoh dari nol (wajib sekali setelah pindah ke versi bahasa Inggris, karena nama tingkat dan indikator berubah) |
+
+## Deploy demo ke Railway
+
+1. Sambungkan repo GitHub ke satu layanan Railway dengan builder Railpack. Letakkan layanan di root repo, di folder yang berisi `composer.json`.
+2. Pasang satu [volume persisten](https://docs.railway.com/volumes) ke layanan tersebut dengan mount path `/data`.
+3. Di **Variables**, set `APP_KEY` dari output `php artisan key:generate --show` yang dijalankan di komputer lokal setelah `composer install`. Simpan nilai yang sama untuk setiap redeploy.
+4. Untuk mengakses `/admin`, tambahkan `SEWA_ADMIN_EMAIL` dan `SEWA_ADMIN_PASSWORD` ke **Variables**. Pakai email selain `admin@sewa.test` dan password unik sepanjang 12 sampai 72 byte. Kedua variabel dipakai untuk membuat akun baru. Jika akun dengan email itu sudah ada, startup mempertahankan password yang tersimpan. Kedua variabel boleh dikosongkan jika hanya menampilkan simulator publik.
+5. Deploy dan pilih **Settings → Networking → Generate Domain**. Jika domain dibuat setelah deploy pertama, lakukan redeploy agar aplikasi mengambil domain tersebut sebagai `APP_URL`. Untuk domain lain yang sudah terhubung, `APP_URL` bisa diisi dengan URL HTTPS lengkap di **Variables**.
+
+Railpack memakai `start-container.sh` untuk membuat file SQLite di volume bila diperlukan, menjalankan migrasi, dan menyalakan server. Untuk demo web, kosongkan `SEWA_MODEL_URL`, `SEWA_WA_NUMBER`, serta variabel `WHATSAPP_*`. Setelah deploy, cek `/up`, coba kirim pesan lewat `/chat`, dan masuk ke `/admin` jika akun sudah dibuat. Setelah redeploy, cek bahwa metadata chat masih muncul di dashboard.
 
 ## Cara kerja penilaian
 

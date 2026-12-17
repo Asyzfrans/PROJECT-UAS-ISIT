@@ -17,6 +17,8 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    public const DEMO_EMAIL = 'admin@sewa.test';
+
     /**
      * Get the attributes that should be cast.
      *

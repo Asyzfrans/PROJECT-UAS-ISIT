@@ -12,6 +12,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        if (env('RAILWAY_ENVIRONMENT_ID')) {
+            $middleware->trustProxies(at: '*', headers: Request::HEADER_X_FORWARDED_PROTO);
+        }
+
         // Webhook WhatsApp dipanggil server Meta, bukan form, jadi dikecualikan dari CSRF
         $middleware->validateCsrfTokens(except: ['webhook/*']);
     })
